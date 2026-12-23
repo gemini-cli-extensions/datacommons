@@ -8,6 +8,9 @@ on:
       - main
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   validate-extension-config:
     name: validate-extension-config
@@ -16,13 +19,15 @@ jobs:
     steps:
       # 1. Check out the repository code so we can access '.'
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       # 2. Set up Node.js environment, which is needed for npm
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '20' # Use a recent LTS version
+          node-version: '24'
 
       # 3. Install the Gemini CLI globally
       - name: Install Gemini CLI
@@ -32,21 +37,18 @@ jobs:
       - name: Install local extension
         run: yes | gemini extensions install . --consent
 
-      # 5. List installed extensions and check for the extension, 
-      #    the context file, and mcp server in the output.
+      # 5. List installed extensions and check for the extension
+      #    and mcp server in the output.
       - name: Verify 'datacommons' extension is installed
-        run: | 
-          EXTENSIONS_OUTPUT=$(gemini extensions list)
-            
+        run: |
+          EXTENSIONS_OUTPUT=$(gemini extensions list 2>&1)
+
           echo "--- Gemini Extensions List Output ---"
           echo "$EXTENSIONS_OUTPUT"
           echo "-------------------------------------"
-          
+
           echo "Checking for extension name..."
           echo "$EXTENSIONS_OUTPUT" | grep "datacommons"
-          
-          echo "Checking for context file..."
-          echo "$EXTENSIONS_OUTPUT" | grep "DATACOMMONS.md"
-          
+
           echo "Checking for MCP server..."
           echo "$EXTENSIONS_OUTPUT" | grep "datacommons-mcp"

@@ -38,9 +38,7 @@ Before using this extension, you will need:
 
 ## How it works
 
-This extension uses the [Data Commons MCP Server](https://github.com/datacommonsorg/agent-toolkit/tree/main/packages/datacommons-mcp) to translate natural language queries into Data Commons API calls.
-
-The extension also provides a context file (`DATACOMMONS.md`) that gives the Gemini agent instructions on how to handle user queries and tool responses.
+This extension connects to the hosted [Data Commons MCP Server](https://docs.datacommons.org/mcp) (`https://api.datacommons.org/mcp`), which provides the tools and built-in instructions for querying Data Commons.
 
 ## Troubleshooting
 
