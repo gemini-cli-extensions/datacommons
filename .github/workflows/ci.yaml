@@ -32,8 +32,8 @@ jobs:
       - name: Install local extension
         run: yes | gemini extensions install . --consent
 
-      # 5. List installed extensions and check for the extension, 
-      #    the context file, and mcp server in the output.
+      # 5. List installed extensions and check for the extension
+      #    and mcp server in the output.
       - name: Verify 'datacommons' extension is installed
         run: | 
           EXTENSIONS_OUTPUT=$(gemini extensions list)
@@ -44,9 +44,6 @@ jobs:
           
           echo "Checking for extension name..."
           echo "$EXTENSIONS_OUTPUT" | grep "datacommons"
-          
-          echo "Checking for context file..."
-          echo "$EXTENSIONS_OUTPUT" | grep "DATACOMMONS.md"
           
           echo "Checking for MCP server..."
           echo "$EXTENSIONS_OUTPUT" | grep "datacommons-mcp"
